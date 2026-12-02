@@ -22,6 +22,7 @@ test("pages are served with security headers", async ({ page }) => {
   expect(csp).toContain("connect-src 'self' http://api.syntaxlab.test");
   // Framed only by this site and the developer's portfolio, never by anyone else.
   expect(csp).toContain("frame-ancestors 'self' https://raymondvaldepenas-dev.vercel.app");
+  expect(csp).toMatch(/frame-ancestors[^;]* https:\/\/www\.raymondvaldepenas\.dev[ ;]/);
   expect(csp).not.toMatch(/frame-ancestors[^;]*\*/);
   expect(headers["x-frame-options"]).toBeUndefined();
   expect(csp).toContain("object-src 'none'");

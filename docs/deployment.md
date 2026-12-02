@@ -108,12 +108,12 @@ SD card.
    is a secret: keep it only in that file on the Pi. Start the connector so Cloudflare sees it
    (`docker compose up -d --no-deps cloudflared`); the dashboard enables **Continue** once it is
    connected. Then add a published application route (older dashboards: "public hostname"), e.g.
-   `syntaxlab-api.myboardhub.com`, with Service URL **`http://api:7860`**: plain `http`, because
+   `syntaxlab-api.raymondvaldepenas.dev`, with Service URL **`http://api:7860`**: plain `http`, because
    Cloudflare provides the HTTPS, and `api`, the container's name, not `localhost`. Cloudflare
    creates the DNS record itself (a proxied CNAME); do not add one by hand.
 5. **Start.** `docker compose up -d --build`. The first build downloads the dependencies and
    models, so it takes several minutes. Then check from anywhere:
-   `curl https://syntaxlab-api.myboardhub.com/ready` should show `"ready": true` for both
+   `curl https://syntaxlab-api.raymondvaldepenas.dev/ready` should show `"ready": true` for both
    languages.
 6. **Web app.** In Vercel, set `NEXT_PUBLIC_SYNTAXLAB_API_URL` to `https://<hostname>` for
    Production and redeploy.
@@ -136,8 +136,13 @@ the old image, and waits for `/ready`.
 | `/ready` stays 503 | `docker compose logs api` (models still loading, or out of memory) |
 | CORS errors in the browser | `SYNTAXLAB_CORS_ORIGINS` in `.env` must list the exact web origin; then `docker compose up -d` |
 
-A subdomain of `myboardhub.com` carries the same trade-off described for Oracle below: it shares a
-registrable domain with the production myBoardHub app.
+**The hostname's domain must use Cloudflare's nameservers.** A CNAME at another DNS provider
+cannot route to a tunnel ("A DNS CNAME record created outside of the account that owns the
+cfargotunnel.com hostname will not be able to send traffic through that specific Cloudflare
+Tunnel"). `raymondvaldepenas.dev` is registered at Vercel, which still renews it; only its
+nameservers point to Cloudflare, where its records (the portfolio's, as "DNS only") now live. The
+API first ran as `syntaxlab-api.myboardhub.com`; it moved to its own domain so that it no longer
+shares a registrable domain with the production myBoardHub app.
 
 ## 2a. Oracle Cloud Always Free Arm VM (API, alternative)
 

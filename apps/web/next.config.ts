@@ -12,6 +12,8 @@ const apiOrigin = new URL(apiUrl).origin;
 const frameAncestors = [
   "'self'",
   "https://raymondvaldepenas-dev.vercel.app",
+  "https://www.raymondvaldepenas.dev", // the portfolio's own domain (the bare domain redirects here)
+  "https://raymondvaldepenas.dev",
   "http://localhost:3000",
   ...(process.env.SYNTAXLAB_FRAME_ANCESTORS ?? "").split(/\s+/).filter(Boolean),
 ].join(" ");
