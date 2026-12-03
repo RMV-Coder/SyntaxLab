@@ -194,7 +194,9 @@ See `docs/research/*` and `implementation-plan.md`.
   educator. The plan requires this before Phase 4 is called done.
 - API host: a Raspberry Pi 5 (8 GB, Waveshare UPS HAT (E)) at home, behind a Cloudflare Tunnel at
   https://syntaxlab-api.raymondvaldepenas.dev (since 2026-12-02; first served from
-  syntaxlab-api.myboardhub.com, live since 2026-11-15). The web app uses it.
+  syntaxlab-api.myboardhub.com, live since 2026-11-15). The web app uses it, and is itself at
+  https://syntaxlab.raymondvaldepenas.dev since 2026-12-04 (a Vercel custom domain, DNS only at
+  Cloudflare), with https://syntaxlab-nine.vercel.app still serving.
 - The Docker image with Filipino has not been built yet. The CI `image` and `oracle-stack` jobs will
   build it on the next push, and report its size and memory.
 - Latency was measured only on a heavily loaded dev laptop (0.9–4.7 s per sentence). It must

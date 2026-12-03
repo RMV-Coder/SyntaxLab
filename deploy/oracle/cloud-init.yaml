@@ -20,7 +20,7 @@ write_files:
     permissions: "0644"
     content: |
       SYNTAXLAB_API_HOST=your-name.duckdns.org
-      SYNTAXLAB_CORS_ORIGINS=["https://syntaxlab-nine.vercel.app"]
+      SYNTAXLAB_CORS_ORIGINS=["https://syntaxlab.raymondvaldepenas.dev","https://syntaxlab-nine.vercel.app"]
 
   # Oracle's Ubuntu images reject all inbound traffic except SSH at the host firewall
   # (/etc/iptables/rules.v4), in addition to the VCN security list. Accept HTTP and HTTPS

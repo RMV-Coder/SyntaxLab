@@ -5,7 +5,7 @@ SyntaxLab deploys as two independent pieces:
 | Piece | Where (decided) | Artifact |
 |---|---|---|
 | Parser API | Raspberry Pi 5 at home, Docker Compose behind a Cloudflare Tunnel | `deploy/raspberry-pi/`, `services/parser-api/Dockerfile` |
-| Web app | Vercel, live at https://syntaxlab-nine.vercel.app | `apps/web` (Next.js) |
+| Web app | Vercel, live at https://syntaxlab.raymondvaldepenas.dev (also https://syntaxlab-nine.vercel.app) | `apps/web` (Next.js) |
 
 The web app is a static-first Next.js site. Every analysis comes from the API, called directly
 from the browser, so the API origin must be known when the web app is built (CSP and client
